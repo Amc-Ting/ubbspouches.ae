@@ -68,66 +68,6 @@
             "page": ""
           }
         },
-        "quick_buy_box_tj44qQ": {
-          "type": "quick-buy-box",
-          "settings": {}
-        },
-        "quick_buy_bwcX3c": {
-          "type": "quick-buy",
-          "settings": {
-            "pack_label": "3 Pack",
-            "pack_price": "£16.20",
-            "unit_price": "£5.40 / can",
-            "card_label": ""
-          }
-        },
-        "quick_buy_XM4UgJ": {
-          "type": "quick-buy",
-          "settings": {
-            "pack_label": "6 Pack",
-            "pack_price": "£28.80",
-            "unit_price": "£5.40 / can",
-            "card_label": ""
-          }
-        },
-        "quick_buy_EVeaxB": {
-          "type": "quick-buy",
-          "settings": {
-            "pack_label": "12 Pack",
-            "pack_price": "£24.00",
-            "unit_price": "£5.40 / can",
-            "card_label": ""
-          }
-        },
-        "quick_buy_wLiktG": {
-          "type": "quick-buy",
-          "settings": {
-            "pack_label": "24 Pack",
-            "pack_price": "£48.00",
-            "unit_price": "£5.40 / can",
-            "card_label": ""
-          }
-        },
-        "quick_buy_GWV8w8": {
-          "type": "quick-buy",
-          "disabled": true,
-          "settings": {
-            "pack_label": "48 Pack",
-            "pack_price": "£96.00",
-            "unit_price": "£5.40 / can",
-            "card_label": ""
-          }
-        },
-        "collapsible_tab_eYdLPd": {
-          "type": "collapsible_tab",
-          "disabled": true,
-          "settings": {
-            "heading": "<p>Multibuy – Up to<strong> 50% OFF</strong></p>",
-            "icon": "none",
-            "content": "",
-            "page": "multibuy"
-          }
-        },
         "collapsible_tab_HGAnQP": {
           "type": "collapsible_tab",
           "settings": {
@@ -173,13 +113,6 @@
         "text_zLCRie",
         "variant_picker",
         "collapsible_tab_nDy4LB",
-        "quick_buy_box_tj44qQ",
-        "quick_buy_bwcX3c",
-        "quick_buy_XM4UgJ",
-        "quick_buy_EVeaxB",
-        "quick_buy_wLiktG",
-        "quick_buy_GWV8w8",
-        "collapsible_tab_eYdLPd",
         "collapsible_tab_HGAnQP",
         "collapsible_tab_ikGhmK",
         "quantity_selector",

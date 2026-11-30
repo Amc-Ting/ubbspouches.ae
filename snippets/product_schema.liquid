@@ -57,7 +57,7 @@
     {
       "@type": "PropertyValue",
       "name": "Pouches Per Can",
-      "value": "20"
+      "value": "{{ product.metafields.custom.pouch_count.value | default: 20 }}"
     }
   ]
 }

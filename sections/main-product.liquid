@@ -649,13 +649,6 @@
                   show_badges: true,
                   price_class: 'price--large'
                 -%}
-                {% unless product.tags contains 'Bundle' %}
-                  {% comment %}
-                    <div class="multibuy_title_text">
-                      From <b>£2.00</b> with <a href="javascript:void(0)" class="Click-here underlined-link">Multibuy</a>.
-                    </div>
-                  {% endcomment %}
-                {% endunless %}
               </div>
               {% comment %}
                 {% render 'judgeme_widgets',
@@ -1046,14 +1039,6 @@
                     show_badges: true,
                     price_class: 'price--large'
                   -%}
-                  {% unless product.tags contains 'Bundle' %}
-                    {% comment %}
-                      <div class="multibuy_title_text">
-                        From <b>£2.00</b> with
-                        <a href="javascript:void(0)" class="Click-here underlined-link">Multibuy</a>.
-                      </div>
-                    {% endcomment %}
-                  {% endunless %}
                 </div>
 
                 {% render 'judgeme_widgets',
@@ -1119,11 +1104,33 @@
               </div>
             {%- when 'description' -%}
               {%- if product.description != blank -%}
-                {% assign parts = product.description | split: '20 nicotine pouches per can' %}
+                {%- comment -%}
+                  Pouch count is shown once, from product metafield custom.pouch_count (integer).
+                  Falls back to the old tag logic until the metafield is filled in.
+                  Any count already typed into the description is normalised so the split removes it.
+                {%- endcomment -%}
+                {%- assign pouch_count = product.metafields.custom.pouch_count.value -%}
+                {%- if pouch_count == blank -%}
+                  {%- if product.tags contains 'ice_mint' -%}
+                    {%- assign pouch_count = 15 -%}
+                  {%- else -%}
+                    {%- assign pouch_count = 20 -%}
+                  {%- endif -%}
+                {%- endif -%}
+                {%- assign description_normalised = product.description
+                  | replace: '15 nicotine pouches per can', '20 nicotine pouches per can'
+                -%}
+                {% assign parts = description_normalised | split: '20 nicotine pouches per can' %}
 
                 <div class="product__description rte font_text font_black" id="main_description">
                   <div class="main_desc {% if product.tags contains 'collateral_product' %}collateral_desc{% endif %}">
+<<<<<<< Updated upstream
                     <div class="desc_split_text">{% if product.tags contains 'ice_mint' %} 15 {% else %}20 {% endif %} nicotine pouches per can</div>
+=======
+                    <div class="desc_split_text">
+                      {{ pouch_count }} nicotine pouches per can
+                    </div>
+>>>>>>> Stashed changes
 
                     <div class="desc_part_1">
                       {{ parts[0] }}
@@ -1185,35 +1192,6 @@
                   </div>
                 </div>
 
-                {% unless product.tags contains 'Bundle' %}
-                  <div class="offer_sec">
-                    <div class="questions_answer">
-                      <div class="accordion">
-                        <h4 class="header4 font_text font_black">
-                          <span>MULTIBUY UPTO 50% OFF</span> <span class="i-icon">i</span>
-                        </h4>
-                        <div class="content">
-                          <p class=" font_text font_black">Save when you buy 3, 6, 12, 24 or more cans.</p>
-                          <div class="text_sec">
-                            <p>
-                              <span>Add 3 or more cans</span> <span>Add 6 or more cans</span>
-                              <span>Add 12 or more cans</span> <span>Add 24 or more cans</span
-                              ><span>Add 48 or more cans</span>
-                            </p>
-                            <p>
-                              <span>10% Off | <b>£5.40</b> per can </span>
-                              <span>20% Off | <b>£4.80</b> per can </span>
-                              <span>30% Off | <b>£4.20</b> per can </span>
-                              <span>40% Off | <b>£3.60</b> per can </span>
-                              <span>50% Off | <b>£3.00</b> per can </span>
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                {% endunless %}
-
                 {% if product.tags contains 'main_wholesale_product' or product.tags contains 'display_unit_product' %}
                   <div class="wholesale_price_sec">
                     <div class="wholesale_price main_price">
@@ -1251,7 +1229,7 @@
               {{ block.settings.custom_liquid }}
             {%- when 'collapsible_tab' -%}
               <div
-                class="product__accordion accordion quick-add-hidden{% if block.settings.heading contains 'Multibuy' %} multibuy-popup {% endif %}"
+                class="product__accordion accordion quick-add-hidden"
                 {{ block.shopify_attributes }}
               >
                 <details id="Details-{{ block.id }}-{{ section.id }}">
@@ -1674,10 +1652,6 @@
                   </span>
                 </p>
               {%- endif -%}
-            {% when 'quick-buy-box' %}
-              {% unless customer and customer.tags contains 'Approved' %}
-                {% render 'quick-box', blocks: section.blocks, product: product %}
-              {% endunless %}
           {%- endcase -%}
         {%- endfor -%}
       </div>
@@ -2229,7 +2203,6 @@
   </script>
 {% endcomment %}
 
-{% render 'custom-model' %}
 {% render 'product_schema' %}
 
 {% render 'pdp_sticky_bar' %}
@@ -2619,41 +2592,6 @@
         {
           "type": "paragraph",
           "content": "t:sections.main-product.blocks.rating.settings.paragraph.content"
-        }
-      ]
-    },
-    {
-      "type": "quick-buy-box",
-      "name": "quick-buy-box",
-      "limit": 1,
-      "settings": []
-    },
-    {
-      "type": "quick-buy",
-      "name": "qucik-buy",
-      "settings": [
-        {
-          "type": "text",
-          "id": "pack_label",
-          "label": "Pack Label (e.g. 3 Pack)",
-          "default": "3 Pack"
-        },
-        {
-          "type": "text",
-          "id": "pack_price",
-          "label": "Price (e.g. £16.20)",
-          "default": "£16.20"
-        },
-        {
-          "type": "text",
-          "id": "unit_price",
-          "label": "Unit Price (e.g. £5.40 / can)",
-          "default": "£5.40 / can"
-        },
-        {
-          "type": "text",
-          "id": "card_label",
-          "label": "Card Label (e.g. Best Value)"
         }
       ]
     }

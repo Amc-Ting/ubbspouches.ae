@@ -1778,9 +1778,6 @@ a[href="/pages/contact-us"].list-menu__item span.active{color: var(--color_peppe
   text-underline-offset: 3px;
 }
 
-.product__accordion.multibuy-popup .accordion__content {
-    display: none;
-}
 @media (min-width: 1023px) {
   .account_dropdown #login-sec {
     left: unset;
@@ -4610,16 +4607,6 @@ span.metafield-multi_line_text_field {
    }
 }
 
-@media(min-width:767px){
-body.main_cart .multibuy-box{
-      padding: 15px 20px;
-}
-}
-
-body.main_cart .multibuy-wrapper {
-  justify-content: center;
-  margin-bottom:15px;
-}
 @media(max-width:767px){
   body.main_cart .step-info{
           padding: 0 15px;
@@ -4688,12 +4675,6 @@ details[open]>.header__menu-item {
   justify-content: center;
   
 }
-.multibuy_title_text{
-  color: #000;
-  font-size: 18px;
-  letter-spacing: 0;
-  line-height: 1.2;
-}
 .price_review_sec{
   width:auto; /*100%;*/
 }
@@ -4726,9 +4707,6 @@ margin-bottom: 0 !important;
 .contact_info_sec {
     padding-left: 75px;
     max-width: 386px;
-}
-.multibuy_card .card__heading a{
-  color: #fff !important;
 }
 .drawer-shop-wrapper .owl-theme .owl-nav [class*=owl-]:hover{
   background: unset !important;

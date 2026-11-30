@@ -283,26 +283,6 @@
       <div class="card__content">
         <div class="card__information">
           {% comment %}
-            {% unless card_product.tags contains 'Bundle' %}
-            <div class="offer_sec">
-              <div class="questions_answer">
-                  <div class="accordion">
-                      <h4 class="header4 font_text font_black"><span>MULTIBUY UPTO 50% OFF</span> <span class="i-icon">i</span></h4>
-                      <div class="content">
-                        <p class=" font_text font_black">
-                            Save when you buy 3, 6, 12, 24 or more cans.
-                         </p>
-                        <div class="text_sec">
-                          <p> <span>Add 3 or more cans</span> <span>Add 6 or more cans</span> <span>Add 12 or more cans</span> <span>Add 24 or more cans</span> <!--<span>Add 48 or more cans</span>--> </p>
-                          <p> <span>10% Off | <b>£5.40</b> per can </span> <span>20% Off | <b>£4.80</b> per can </span> <span>30% Off | <b>£4.20</b> per can </span> <span>50% Off | <b>£3.00</b> per can </span> <!--<span><s>50%</s> 60% Off | <b>£2.40</b> per can </span>--> </p>
-                        </div>
-                      </div>
-                  </div>
-              </div>
-            </div>
-            {% endunless %}
-          {% endcomment %}
-          {% comment %}
           {% endcomment %}
 
           <!-- TrustBox widget - Product Mini MultiSource -->
@@ -420,13 +400,6 @@
               {% else %}
                 {% render 'price', product: card_product, price_class: '' %}
               {% endif %}
-              {% unless card_product.tags contains 'Bundle' or card_product.tags contains 'main_wholesale_product' %}
-                {% comment %}
-                  <div class="multibuy_title_text">
-                    From <b>£2.00</b> with <!--<a href="javascript:void(0)" class="Click-here underlined-link">Multibuy</a>.-->
-                  </div>
-                {% endcomment %}
-              {% endunless %}
             </div>
 
             {% unless card_product.tags contains 'coming_soon' %}
@@ -887,10 +860,6 @@
    .card__information .radio_btn.product-form__input input[type=radio]+label p{color:#fff;}
    .card__information .radio_btn.product-form__input input[type=radio]+label{display: flex; align-items: center; gap: 0.5rem;justify-content: space-between; border: none !important;}{% endcomment %}
    .card__information .quantity_variant_sec variant-radios{position:relative; display:block;}
-   .multibuy_title_text{
-     font-size:17px;
-     color: #000;
-   }
 
    .card-wrapper.Bundle .quantity_variant_sec .product-form__input.radio_btn input[type=radio]:checked+label{
       background: var(--color_spearmint) !important;
@@ -1054,9 +1023,6 @@
 
    @media(max-width:767px){
 
-     .multibuy_title_text{
-       font-size:16px;
-     }
      .cart_btn_sec .quantity__button{
      width: calc(4.5rem / var(--font-body-scale));
    }

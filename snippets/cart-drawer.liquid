@@ -82,11 +82,6 @@
           </span>
         </button>
       </div>
-      {% comment %}
-        {% if cart.item_count > 0 %}
-          {% render 'multiple-offer' %}
-        {% endif %}
-      {% endcomment %}
 
       {% unless cart == empty %}
         <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
